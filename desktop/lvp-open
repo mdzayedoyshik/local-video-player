@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Open video files in Local Video Player (Brave extension) as an app window.
+# Usage: lvp-open [FILE|file://URL ...]
+EXT_ID="bdfcakeikkobbcdipmhfjkjpaammhjmp"
+BRAVE="${BRAVE:-brave-browser}"
+urls=()
+for a in "$@"; do
+  case "$a" in
+    file://*) urls+=("$a") ;;
+    *) urls+=("$(python3 -c 'import sys, os, urllib.parse; print("file://" + urllib.parse.quote(os.path.abspath(sys.argv[1])))' "$a")") ;;
+  esac
+done
+target="chrome-extension://$EXT_ID/player.html"
+if [ ${#urls[@]} -gt 0 ]; then target="$target#$(IFS='|'; echo "${urls[*]}")"; fi
+# The flag enables dual-audio switching when Brave is not already running
+# (enable brave://flags/#enable-experimental-web-platform-features for it to always work).
+exec "$BRAVE" --enable-blink-features=AudioVideoTracks --app="$target"

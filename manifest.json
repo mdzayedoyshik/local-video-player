@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Local Video Player",
+  "version": "1.1.0",
+  "description": "Play local videos with subtitles (SRT, VTT, ASS, embedded MKV), dual audio, full controls, subtitle styling and auto sync.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmT+9epF8R2EHUJMv+NfcivEE8bD/JNh0CmrpaxF14k4unsHSC2latEDjyDko+ov2CsImfxjTiAs/qhSHB+kjkzfnLIZRl/5UDaDg03QnQS1n1gV20SabvGvrgTLsCCLy+z5RZ0q5sL2WqnDUMyNEXj6AGA3DskWvMrPdM8xozpuEFrl1Y3QbJa6X34JG/rNPgliQh9XuBI5aeBcOlG7THq9kFeFi3tV2RP0N1GG2aabnXiIWQhYIxu0nmHRG3lExqIapI/n1k/bS1LslsB3q6vcJnT+OGDaxPA4Tt86vBWej0iijX5HaS1X7z+4PEIv3LW0vRfCJkrq3aJ5BV3c9rwIDAQAB",
+  "action": {
+    "default_title": "Open Local Video Player",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "webNavigation"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Open Local Video Player"
+    }
+  },
+  "host_permissions": [
+    "file:///*"
+  ]
+}
